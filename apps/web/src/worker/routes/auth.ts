@@ -7,6 +7,7 @@ import {
   loginSchema,
   signupSchema,
   googleAuthSchema,
+  refreshTokenSchema,
   generateId,
   getAdminPassword,
 } from '@qademo/shared';
@@ -44,22 +45,28 @@ async function createSessionAndTokens(
 
   const jwtSecret = c.env.JWT_SECRET || 'dev-secret-key-min-32-chars-qademo';
   const accessToken = await generateAccessToken(user, jwtSecret);
-  const refreshToken = await generateRefreshToken(user.id, jwtSecret);
 
-  // Store refresh token hash in database
+  // The session id seeds the refresh token, so the token, its hash and the database row
+  // all describe exactly one session.
   const sessionId = generateId(32);
+  const refreshToken = await generateRefreshToken(user.id, jwtSecret, sessionId);
   const refreshTokenHash = await hashToken(refreshToken);
   const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
 
-  await c.env.DB
-    .prepare(
-      'INSERT INTO sessions (id, user_id, refresh_token_hash, expires_at) VALUES (?, ?, ?, ?)'
-    )
-    .bind(sessionId, user.id, refreshTokenHash, expiresAt)
-    .run()
-    .catch((err) => {
-      console.warn('Could not store session in DB:', err);
-    });
+  try {
+    await c.env.DB
+      .prepare(
+        'INSERT INTO sessions (id, user_id, refresh_token_hash, expires_at) VALUES (?, ?, ?, ?)'
+      )
+      .bind(sessionId, user.id, refreshTokenHash, expiresAt)
+      .run();
+  } catch (err) {
+    // Without this row /api/auth/refresh cannot find the session, so the caller would
+    // silently lose the login once the 15 minute access token expires. Fail loudly.
+    Sentry.captureException(err);
+    console.error('[AUTH] Could not store session in DB', err);
+    throw errors.internal('Could not start session');
+  }
 
   // Set refresh token as HTTP-only cookie
   setCookie(c, 'refresh_token', refreshToken, {
@@ -72,6 +79,9 @@ async function createSessionAndTokens(
 
   return {
     accessToken,
+    // Documented contract (docs/REST-API-DOCUMENTATION.md) and what API clients need:
+    // the cookie alone cannot be read by non-browser test automation.
+    refreshToken,
     user: {
       id: userRow.id,
       username: userRow.username,
@@ -547,11 +557,30 @@ authRoutes.post('/login', zValidator('json', loginSchema), async (c) => {
 });
 
 /**
+ * Read an optional `{ refreshToken }` body. Anything that is not a well-formed body
+ * counts as "no body token", so cookie-only callers keep working untouched.
+ */
+async function readRefreshTokenFromBody(
+  c: Context<{ Bindings: Env; Variables: Variables }>
+): Promise<string | null> {
+  let payload: unknown;
+  try {
+    payload = await c.req.json();
+  } catch {
+    return null;
+  }
+
+  const parsed = refreshTokenSchema.safeParse(payload);
+  return parsed.success ? parsed.data.refreshToken : null;
+}
+
+/**
  * POST /api/auth/refresh
- * Refresh access token using refresh token from cookie
+ * Refresh access token using a refresh token from the request body or the cookie.
+ * The body wins, so API clients can follow the documented contract without a cookie jar.
  */
 authRoutes.post('/refresh', async (c) => {
-  const refreshToken = getCookie(c, 'refresh_token');
+  const refreshToken = (await readRefreshTokenFromBody(c)) ?? getCookie(c, 'refresh_token');
 
   if (!refreshToken) {
     throw errors.unauthorized('No refresh token provided');

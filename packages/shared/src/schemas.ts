@@ -35,9 +35,15 @@ export const googleAuthSchema = z.object({
   credential: z.string().min(1, 'Google credential token is required'),
 });
 
+/** Optional body of POST /api/auth/refresh. The HttpOnly cookie is the alternative. */
+export const refreshTokenSchema = z.object({
+  refreshToken: z.string().min(1, 'refreshToken is required'),
+});
+
 export type LoginInput = z.infer<typeof loginSchema>;
 export type SignupInput = z.infer<typeof signupSchema>;
 export type GoogleAuthInput = z.infer<typeof googleAuthSchema>;
+export type RefreshTokenInput = z.infer<typeof refreshTokenSchema>;
 
 /**
  * Product Schemas
