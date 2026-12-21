@@ -1,7 +1,7 @@
 import * as Sentry from '@sentry/cloudflare';
 import { Hono } from 'hono';
 import type { Context } from 'hono';
-import { zValidator } from '@hono/zod-validator';
+import { validator } from '../middleware/validation';
 import { setCookie, getCookie, deleteCookie } from 'hono/cookie';
 import {
   loginSchema,
@@ -97,7 +97,7 @@ async function createSessionAndTokens(
  * POST /api/auth/signup
  * Register a new user using email, phone, password, and optional username
  */
-authRoutes.post('/signup', zValidator('json', signupSchema), async (c) => {
+authRoutes.post('/signup', validator('json', signupSchema), async (c) => {
   const { email, phone, password, username: requestedUsername } = c.req.valid('json');
   const db = c.env.DB;
   const normalizedEmail = email.toLowerCase().trim();
@@ -228,7 +228,7 @@ authRoutes.get('/google/config', (c) => {
  * POST /api/auth/google
  * Authenticate or register using Google Identity Services credential token
  */
-authRoutes.post('/google', zValidator('json', googleAuthSchema), async (c) => {
+authRoutes.post('/google', validator('json', googleAuthSchema), async (c) => {
   const { credential } = c.req.valid('json');
   const db = c.env.DB;
 
@@ -394,7 +394,7 @@ authRoutes.post('/google', zValidator('json', googleAuthSchema), async (c) => {
  * POST /api/auth/login
  * Authenticate user by username OR email and return tokens
  */
-authRoutes.post('/login', zValidator('json', loginSchema), async (c) => {
+authRoutes.post('/login', validator('json', loginSchema), async (c) => {
   const { username, password } = c.req.valid('json');
   const db = c.env.DB;
   const loginIdentifier = username.trim();

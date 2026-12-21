@@ -1,6 +1,6 @@
 import * as Sentry from '@sentry/cloudflare';
 import { Hono } from 'hono';
-import { zValidator } from '@hono/zod-validator';
+import { validator } from '../middleware/validation';
 import { createProductSchema, updateProductSchema } from '@qademo/shared';
 import { slugify } from '@qademo/shared';
 import type { Env, Variables, ProductRow } from '../types/bindings';
@@ -150,7 +150,7 @@ productRoutes.get('/id/:id', async (c) => {
 productRoutes.post(
   '/',
   adminMiddleware(),
-  zValidator('json', createProductSchema),
+  validator('json', createProductSchema),
   async (c) => {
     const data = c.req.valid('json');
     const db = c.env.DB;
@@ -198,7 +198,7 @@ productRoutes.post(
 productRoutes.patch(
   '/:id',
   adminMiddleware(),
-  zValidator('json', updateProductSchema),
+  validator('json', updateProductSchema),
   async (c) => {
     const id = parseInt(c.req.param('id'), 10);
     const data = c.req.valid('json');
