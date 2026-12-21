@@ -29,13 +29,13 @@ info:
     Timestamps stored by SQLite are returned as `YYYY-MM-DD HH:MM:SS` text. Some auth rows created in memory use an ISO-8601 string.
   contact:
     name: QA Demo
-    url: https://qademo.com
+    url: https://e-shop.dev.aqa-lab.space
   license:
     name: Proprietary
     url: https://github.com/Mani-QA/ecommerce
 
 servers:
-  - url: https://qademo.com/api
+  - url: https://e-shop.dev.aqa-lab.space/api
     description: Production
   - url: http://localhost:5173/api
     description: Local Vite dev server, proxied to the Worker

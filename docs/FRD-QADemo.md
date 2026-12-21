@@ -3,7 +3,7 @@
 
 **Version:** 1.2  
 **Last Updated:** October 18, 2026  
-**Application URL:** https://qademo.com
+**Application URL:** https://e-shop.dev.aqa-lab.space
 
 ---
 

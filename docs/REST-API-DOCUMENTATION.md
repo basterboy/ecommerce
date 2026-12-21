@@ -1,7 +1,7 @@
 # QADemo REST API Documentation
 
 **Version:** 1.1  
-**Base URL:** `https://qademo.com/api` (or `http://localhost:8788/api` for local)  
+**Base URL:** `https://e-shop.dev.aqa-lab.space/api` (or `http://localhost:8788/api` for local)  
 **Date:** January 12, 2026
 
 ---
@@ -27,12 +27,12 @@
 
 ```bash
 # Step 1: Login
-curl -X POST https://qademo.com/api/auth/login \
+curl -X POST https://e-shop.dev.aqa-lab.space/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{"username":"standard_user","password":"standard123"}'
 
 # Step 2: Copy the accessToken from response and use it
-curl -X GET https://qademo.com/api/orders \
+curl -X GET https://e-shop.dev.aqa-lab.space/api/orders \
   -H "Authorization: Bearer <paste-token-here>"
 ```
 
@@ -40,7 +40,7 @@ curl -X GET https://qademo.com/api/orders \
 
 ```bash
 # One step - no login needed!
-curl -X GET https://qademo.com/api/orders \
+curl -X GET https://e-shop.dev.aqa-lab.space/api/orders \
   -H "Authorization: Basic c3RhbmRhcmRfdXNlcjpzdGFuZGFyZDEyMw=="
 ```
 
@@ -221,7 +221,7 @@ All API responses follow this standard structure:
 
 **Request:**
 ```bash
-curl -X GET https://qademo.com/api/products
+curl -X GET https://e-shop.dev.aqa-lab.space/api/products
 ```
 
 **Response:**
@@ -259,7 +259,7 @@ curl -X GET https://qademo.com/api/products
 
 **Request:**
 ```bash
-curl -X GET https://qademo.com/api/products/wireless-headphones
+curl -X GET https://e-shop.dev.aqa-lab.space/api/products/wireless-headphones
 ```
 
 **Response:**
@@ -292,7 +292,7 @@ curl -X GET https://qademo.com/api/products/wireless-headphones
 
 **Request:**
 ```bash
-curl -X GET https://qademo.com/api/products/id/1
+curl -X GET https://e-shop.dev.aqa-lab.space/api/products/id/1
 ```
 
 **Response:**
@@ -319,7 +319,7 @@ curl -X GET https://qademo.com/api/products/id/1
 
 **Request:**
 ```bash
-curl -X GET https://qademo.com/api/products/id/1
+curl -X GET https://e-shop.dev.aqa-lab.space/api/products/id/1
 ```
 
 **Response:**
@@ -337,7 +337,7 @@ curl -X GET https://qademo.com/api/products/id/1
 
 **Automation Check:**
 ```javascript
-const response = await fetch('https://qademo.com/api/products/id/1');
+const response = await fetch('https://e-shop.dev.aqa-lab.space/api/products/id/1');
 const { data } = await response.json();
 
 if (data.stock > 0 && data.isActive) {
@@ -357,7 +357,7 @@ if (data.stock > 0 && data.isActive) {
 
 **Request:**
 ```bash
-curl -X POST https://qademo.com/api/auth/login \
+curl -X POST https://e-shop.dev.aqa-lab.space/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{
     "username": "standard_user",
@@ -398,7 +398,7 @@ All endpoints in this section require authentication via `Authorization: Bearer 
 
 **Request:**
 ```bash
-curl -X GET https://qademo.com/api/orders \
+curl -X GET https://e-shop.dev.aqa-lab.space/api/orders \
   -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
 ```
 
@@ -436,7 +436,7 @@ curl -X GET https://qademo.com/api/orders \
 
 **Request:**
 ```bash
-curl -X GET https://qademo.com/api/orders/1 \
+curl -X GET https://e-shop.dev.aqa-lab.space/api/orders/1 \
   -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
 ```
 
@@ -479,7 +479,7 @@ curl -X GET https://qademo.com/api/orders/1 \
 
 **Request:**
 ```bash
-curl -X GET https://qademo.com/api/orders/1 \
+curl -X GET https://e-shop.dev.aqa-lab.space/api/orders/1 \
   -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
 ```
 
@@ -516,7 +516,7 @@ curl -X GET https://qademo.com/api/orders/1 \
 
 **Request:**
 ```bash
-curl -X POST https://qademo.com/api/orders \
+curl -X POST https://e-shop.dev.aqa-lab.space/api/orders \
   -H "Authorization: Basic c3RhbmRhcmRfdXNlcjpzdGFuZGFyZDEyMw==" \
   -H "X-Session-ID: 550e8400-e29b-41d4-a716-446655440000" \
   -H "Content-Type: application/json" \
@@ -578,7 +578,7 @@ curl -X POST https://qademo.com/api/orders \
 
 **Request:**
 ```bash
-curl -X GET https://qademo.com/api/cart \
+curl -X GET https://e-shop.dev.aqa-lab.space/api/cart \
   -H "X-Session-ID: 550e8400-e29b-41d4-a716-446655440000"
 ```
 
@@ -616,7 +616,7 @@ curl -X GET https://qademo.com/api/cart \
 
 **Request:**
 ```bash
-curl -X POST https://qademo.com/api/cart/items \
+curl -X POST https://e-shop.dev.aqa-lab.space/api/cart/items \
   -H "X-Session-ID: 550e8400-e29b-41d4-a716-446655440000" \
   -H "Content-Type: application/json" \
   -d '{
@@ -643,7 +643,7 @@ curl -X POST https://qademo.com/api/cart/items \
 
 **Request:**
 ```bash
-curl -X PATCH https://qademo.com/api/cart/items/1 \
+curl -X PATCH https://e-shop.dev.aqa-lab.space/api/cart/items/1 \
   -H "X-Session-ID: 550e8400-e29b-41d4-a716-446655440000" \
   -H "Content-Type: application/json" \
   -d '{
@@ -669,7 +669,7 @@ curl -X PATCH https://qademo.com/api/cart/items/1 \
 
 **Request:**
 ```bash
-curl -X DELETE https://qademo.com/api/cart/items/1 \
+curl -X DELETE https://e-shop.dev.aqa-lab.space/api/cart/items/1 \
   -H "X-Session-ID: 550e8400-e29b-41d4-a716-446655440000"
 ```
 
@@ -691,7 +691,7 @@ curl -X DELETE https://qademo.com/api/cart/items/1 \
 
 **Request:**
 ```bash
-curl -X DELETE https://qademo.com/api/cart \
+curl -X DELETE https://e-shop.dev.aqa-lab.space/api/cart \
   -H "X-Session-ID: 550e8400-e29b-41d4-a716-446655440000"
 ```
 
@@ -733,7 +733,7 @@ All endpoints in this section require **Admin** authentication.
 
 **Request:**
 ```bash
-curl -X GET "https://qademo.com/api/admin/products?from=2026-10-01&to=2026-10-14&sort=createdAt&direction=desc" \
+curl -X GET "https://e-shop.dev.aqa-lab.space/api/admin/products?from=2026-10-01&to=2026-10-14&sort=createdAt&direction=desc" \
   -H "Authorization: Bearer <admin-token>"
 ```
 
@@ -770,7 +770,7 @@ curl -X GET "https://qademo.com/api/admin/products?from=2026-10-01&to=2026-10-14
 
 **Request (selected products):**
 ```bash
-curl -X POST https://qademo.com/api/admin/products/bulk-delete \
+curl -X POST https://e-shop.dev.aqa-lab.space/api/admin/products/bulk-delete \
   -H "Authorization: Bearer <admin-token>" \
   -H "Content-Type: application/json" \
   -d '{"ids": [18, 19, 20]}'
@@ -778,7 +778,7 @@ curl -X POST https://qademo.com/api/admin/products/bulk-delete \
 
 **Request (products added on a date):**
 ```bash
-curl -X POST https://qademo.com/api/admin/products/bulk-delete \
+curl -X POST https://e-shop.dev.aqa-lab.space/api/admin/products/bulk-delete \
   -H "Authorization: Bearer <admin-token>" \
   -H "Content-Type: application/json" \
   -d '{"match": {"from": "2026-10-14", "to": "2026-10-14"}}'
@@ -808,7 +808,7 @@ curl -X POST https://qademo.com/api/admin/products/bulk-delete \
 
 **Request:**
 ```bash
-curl -X PATCH https://qademo.com/api/admin/products/1/stock \
+curl -X PATCH https://e-shop.dev.aqa-lab.space/api/admin/products/1/stock \
   -H "Authorization: Bearer <admin-token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -837,7 +837,7 @@ curl -X PATCH https://qademo.com/api/admin/products/1/stock \
 
 **Request:**
 ```bash
-curl -X GET https://qademo.com/api/admin/orders \
+curl -X GET https://e-shop.dev.aqa-lab.space/api/admin/orders \
   -H "Authorization: Bearer <admin-token>"
 ```
 
@@ -871,7 +871,7 @@ curl -X GET https://qademo.com/api/admin/orders \
 
 **Request:**
 ```bash
-curl -X GET https://qademo.com/api/admin/orders/1 \
+curl -X GET https://e-shop.dev.aqa-lab.space/api/admin/orders/1 \
   -H "Authorization: Bearer <admin-token>"
 ```
 
@@ -908,7 +908,7 @@ curl -X GET https://qademo.com/api/admin/orders/1 \
 
 **Request:**
 ```bash
-curl -X PATCH https://qademo.com/api/admin/orders/1/status \
+curl -X PATCH https://e-shop.dev.aqa-lab.space/api/admin/orders/1/status \
   -H "Authorization: Bearer <admin-token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -944,7 +944,7 @@ curl -X PATCH https://qademo.com/api/admin/orders/1/status \
 
 **Request:**
 ```bash
-curl -X GET https://qademo.com/api/admin/stats \
+curl -X GET https://e-shop.dev.aqa-lab.space/api/admin/stats \
   -H "Authorization: Bearer <admin-token>"
 ```
 
@@ -991,7 +991,7 @@ This section provides a step-by-step guide for placing orders through the API.
 
 ```bash
 # No authentication needed for cart operations
-curl -X POST https://qademo.com/api/cart/items \
+curl -X POST https://e-shop.dev.aqa-lab.space/api/cart/items \
   -H "Content-Type: application/json" \
   -H "X-Session-ID: 550e8400-e29b-41d4-a716-446655440000" \
   -d '{
@@ -1015,7 +1015,7 @@ curl -X POST https://qademo.com/api/cart/items \
 #### Step 2: View Cart (Optional)
 
 ```bash
-curl -X GET https://qademo.com/api/cart \
+curl -X GET https://e-shop.dev.aqa-lab.space/api/cart \
   -H "X-Session-ID: 550e8400-e29b-41d4-a716-446655440000"
 ```
 
@@ -1046,7 +1046,7 @@ curl -X GET https://qademo.com/api/cart \
 
 ```bash
 # Authentication required for checkout
-curl -X POST https://qademo.com/api/orders \
+curl -X POST https://e-shop.dev.aqa-lab.space/api/orders \
   -H "Authorization: Basic c3RhbmRhcmRfdXNlcjpzdGFuZGFyZDEyMw==" \
   -H "X-Session-ID: 550e8400-e29b-41d4-a716-446655440000" \
   -H "Content-Type: application/json" \
@@ -1086,7 +1086,7 @@ curl -X POST https://qademo.com/api/orders \
 #### Step 4: Get Order Details
 
 ```bash
-curl -X GET https://qademo.com/api/orders/42 \
+curl -X GET https://e-shop.dev.aqa-lab.space/api/orders/42 \
   -H "Authorization: Basic c3RhbmRhcmRfdXNlcjpzdGFuZGFyZDEyMw=="
 ```
 
@@ -1173,7 +1173,7 @@ curl -X GET https://qademo.com/api/orders/42 \
 $sessionId = "550e8400-e29b-41d4-a716-446655440000"
 $addToCart = @{productId=1; quantity=2} | ConvertTo-Json
 $headers = @{"X-Session-ID"=$sessionId; "Content-Type"="application/json"}
-Invoke-RestMethod -Uri "https://qademo.com/api/cart/items" `
+Invoke-RestMethod -Uri "https://e-shop.dev.aqa-lab.space/api/cart/items" `
   -Method Post -Body $addToCart -Headers $headers
 
 # Step 2: Place order
@@ -1197,7 +1197,7 @@ $authHeaders = @{
   "Content-Type" = "application/json"
 }
 
-$order = Invoke-RestMethod -Uri "https://qademo.com/api/orders" `
+$order = Invoke-RestMethod -Uri "https://e-shop.dev.aqa-lab.space/api/orders" `
   -Method Post -Body $orderBody -Headers $authHeaders
 
 Write-Host "Order created! ID: $($order.data.id)"
@@ -1205,7 +1205,7 @@ Write-Host "Order created! ID: $($order.data.id)"
 # Step 3: Get order details
 $orderId = $order.data.id
 $authHeaders = @{Authorization = "Basic c3RhbmRhcmRfdXNlcjpzdGFuZGFyZDEyMw=="}
-$orderDetails = Invoke-RestMethod -Uri "https://qademo.com/api/orders/$orderId" `
+$orderDetails = Invoke-RestMethod -Uri "https://e-shop.dev.aqa-lab.space/api/orders/$orderId" `
   -Method Get -Headers $authHeaders
 
 $orderDetails.data | ConvertTo-Json -Depth 3
@@ -1221,7 +1221,7 @@ These scenarios demonstrate the most frequently used API operations for automati
 
 ```bash
 # No authentication needed
-curl https://qademo.com/api/products/id/1
+curl https://e-shop.dev.aqa-lab.space/api/products/id/1
 ```
 
 **Response:**
@@ -1241,7 +1241,7 @@ curl https://qademo.com/api/products/id/1
 ```python
 import requests
 
-response = requests.get('https://qademo.com/api/products/id/1')
+response = requests.get('https://e-shop.dev.aqa-lab.space/api/products/id/1')
 product = response.json()['data']
 
 assert product['stock'] > 0, "Product out of stock!"
@@ -1254,12 +1254,12 @@ print(f"✓ Product available: {product['stock']} units")
 ### Scenario 2: Get All Products with Quantities
 
 ```bash
-curl https://qademo.com/api/products
+curl https://e-shop.dev.aqa-lab.space/api/products
 ```
 
 **Automation Check:**
 ```javascript
-const response = await fetch('https://qademo.com/api/products');
+const response = await fetch('https://e-shop.dev.aqa-lab.space/api/products');
 const { data } = await response.json();
 
 // Verify all products have stock information
@@ -1274,7 +1274,7 @@ data.forEach(product => {
 ### Scenario 3: Get User's Order List
 
 ```bash
-curl https://qademo.com/api/orders \
+curl https://e-shop.dev.aqa-lab.space/api/orders \
   -H "Authorization: Basic c3RhbmRhcmRfdXNlcjpzdGFuZGFyZDEyMw=="
 ```
 
@@ -1283,7 +1283,7 @@ curl https://qademo.com/api/orders \
 import requests
 
 headers = {'Authorization': 'Basic c3RhbmRhcmRfdXNlcjpzdGFuZGFyZDEyMw=='}
-response = requests.get('https://qademo.com/api/orders', headers=headers)
+response = requests.get('https://e-shop.dev.aqa-lab.space/api/orders', headers=headers)
 orders = response.json()['data']
 
 print(f"User has {len(orders)} orders")
@@ -1297,7 +1297,7 @@ if orders:
 ### Scenario 4: Monitor Order Status
 
 ```bash
-curl https://qademo.com/api/orders/42 \
+curl https://e-shop.dev.aqa-lab.space/api/orders/42 \
   -H "Authorization: Basic c3RhbmRhcmRfdXNlcjpzdGFuZGFyZDEyMw=="
 ```
 
@@ -1310,7 +1310,7 @@ order_id = 42
 auth = {'Authorization': 'Basic c3RhbmRhcmRfdXNlcjpzdGFuZGFyZDEyMw=='}
 
 for i in range(10):
-    response = requests.get(f'https://qademo.com/api/orders/{order_id}', headers=auth)
+    response = requests.get(f'https://e-shop.dev.aqa-lab.space/api/orders/{order_id}', headers=auth)
     status = response.json()['data']['status']
     print(f"[{i+1}/10] Order status: {status}")
     
@@ -1326,7 +1326,7 @@ for i in range(10):
 ### Scenario 5: Update Product Stock (Admin)
 
 ```bash
-curl -X PATCH https://qademo.com/api/admin/products/1/stock \
+curl -X PATCH https://e-shop.dev.aqa-lab.space/api/admin/products/1/stock \
   -H "Authorization: Basic YWRtaW5fdXNlcjphZG1pbjEyMw==" \
   -H "Content-Type: application/json" \
   -d '{"stock": 100}'
@@ -1339,20 +1339,20 @@ import requests
 admin_auth = {'Authorization': 'Basic YWRtaW5fdXNlcjphZG1pbjEyMw=='}
 
 # 1. Check current stock
-product = requests.get('https://qademo.com/api/products/id/1').json()['data']
+product = requests.get('https://e-shop.dev.aqa-lab.space/api/products/id/1').json()['data']
 print(f"Current stock: {product['stock']}")
 
 # 2. Update stock
 new_stock = product['stock'] + 50
 response = requests.patch(
-    'https://qademo.com/api/admin/products/1/stock',
+    'https://e-shop.dev.aqa-lab.space/api/admin/products/1/stock',
     headers={**admin_auth, 'Content-Type': 'application/json'},
     json={'stock': new_stock}
 )
 print(f"✓ Stock updated to: {response.json()['data']['stock']}")
 
 # 3. Verify change
-product = requests.get('https://qademo.com/api/products/id/1').json()['data']
+product = requests.get('https://e-shop.dev.aqa-lab.space/api/products/id/1').json()['data']
 assert product['stock'] == new_stock, "Stock update failed!"
 ```
 
@@ -1361,7 +1361,7 @@ assert product['stock'] == new_stock, "Stock update failed!"
 ### Scenario 6: Update Order Status (Admin)
 
 ```bash
-curl -X PATCH https://qademo.com/api/admin/orders/42/status \
+curl -X PATCH https://e-shop.dev.aqa-lab.space/api/admin/orders/42/status \
   -H "Authorization: Basic YWRtaW5fdXNlcjphZG1pbjEyMw==" \
   -H "Content-Type: application/json" \
   -d '{"status": "shipped"}'
@@ -1384,7 +1384,7 @@ statuses = ['processing', 'shipped', 'delivered']
 
 for status in statuses:
     response = requests.patch(
-        f'https://qademo.com/api/admin/orders/{order_id}/status',
+        f'https://e-shop.dev.aqa-lab.space/api/admin/orders/{order_id}/status',
         headers=admin_auth,
         json={'status': status}
     )
@@ -1400,7 +1400,7 @@ for status in statuses:
 import requests
 from base64 import b64encode
 
-BASE_URL = "https://qademo.com/api"
+BASE_URL = "https://e-shop.dev.aqa-lab.space/api"
 
 def basic_auth(username, password):
     token = b64encode(f"{username}:{password}".encode()).decode()
@@ -1474,7 +1474,7 @@ print("\n=== All Tests Passed! ===")
 import requests
 import uuid
 
-BASE_URL = "https://qademo.com/api"
+BASE_URL = "https://e-shop.dev.aqa-lab.space/api"
 session_id = str(uuid.uuid4())
 
 # 1. Login
@@ -1527,7 +1527,7 @@ print(f"Total orders: {len(all_orders)}")
 ### Example 2: Admin Operations (JavaScript + Fetch)
 
 ```javascript
-const BASE_URL = 'https://qademo.com/api';
+const BASE_URL = 'https://e-shop.dev.aqa-lab.space/api';
 
 // 1. Login as admin
 const loginResponse = await fetch(`${BASE_URL}/auth/login`, {
@@ -1586,14 +1586,14 @@ console.log('Low stock products:', stats.lowStockProducts.length);
 # Result: c3RhbmRhcmRfdXNlcjpzdGFuZGFyZDEyMw==
 
 # Get user orders
-curl -X GET https://qademo.com/api/orders \
+curl -X GET https://e-shop.dev.aqa-lab.space/api/orders \
   -H "Authorization: Basic c3RhbmRhcmRfdXNlcjpzdGFuZGFyZDEyMw=="
 
 # Admin operations with Basic Auth
 # echo -n "admin_user:admin123" | base64
 # Result: YWRtaW5fdXNlcjphZG1pbjEyMw==
 
-curl -X PATCH https://qademo.com/api/admin/orders/1/status \
+curl -X PATCH https://e-shop.dev.aqa-lab.space/api/admin/orders/1/status \
   -H "Authorization: Basic YWRtaW5fdXNlcjphZG1pbjEyMw==" \
   -H "Content-Type: application/json" \
   -d '{"status": "shipped"}'
