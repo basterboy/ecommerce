@@ -608,7 +608,6 @@ pnpm run deploy
 ## 🌐 Live Cloudflare Workers URL
 
 - **Production Domain**: [https://e-shop.dev.aqa-lab.space](https://e-shop.dev.aqa-lab.space)
-- **Workers Dev URL**: [https://qademo.www5.workers.dev](https://qademo.www5.workers.dev)
 
 ---
 
