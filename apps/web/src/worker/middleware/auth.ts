@@ -248,18 +248,26 @@ export async function generateAccessToken(
 
 /**
  * Generate JWT refresh token
+ *
+ * `sessionId` is embedded as both `jti` and `sid` so every session gets a unique token.
+ * Without it the payload is only `{ sub, type }` plus a second-precision `iat`, which means
+ * two logins by the same user inside the same second sign byte-identical tokens, and the
+ * `sessions` row keyed by their hash collides.
  */
 export async function generateRefreshToken(
   userId: number,
-  secret: string
+  secret: string,
+  sessionId: string
 ): Promise<string> {
   const secretKey = new TextEncoder().encode(secret);
 
   return await new jose.SignJWT({
     sub: String(userId),
     type: 'refresh',
+    sid: sessionId,
   })
     .setProtectedHeader({ alg: 'HS256' })
+    .setJti(sessionId)
     .setIssuedAt()
     .setExpirationTime('7d')
     .sign(secretKey);

@@ -142,6 +142,9 @@ Use the refresh token to get a new access token:
 }
 ```
 
+> Sign-in also sets the refresh token as an HttpOnly `refresh_token` cookie, so a browser
+> session can call `/api/auth/refresh` with an empty body. API clients send the body above.
+
 ### Test Credentials
 
 | Username          | Password     | Type     | Purpose                          |

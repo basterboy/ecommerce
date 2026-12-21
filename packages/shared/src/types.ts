@@ -127,6 +127,12 @@ export interface ApiResponse<T> {
 
 export interface AuthResponse {
   accessToken: string;
+  /**
+   * Refresh token, also sent as the HttpOnly `refresh_token` cookie.
+   * Present on login, signup and Google sign-in; omitted by /api/auth/refresh,
+   * which reuses the existing session instead of rotating the cookie.
+   */
+  refreshToken?: string;
   user: {
     id: number;
     username: string;
