@@ -1,6 +1,6 @@
 import * as Sentry from '@sentry/cloudflare';
 import { Hono } from 'hono';
-import { zValidator } from '@hono/zod-validator';
+import { validator } from '../middleware/validation';
 import { createOrderSchema, isValidCardNumber, getCardLastFour } from '@qademo/shared';
 import type { Env, Variables, ProductRow, OrderRow, OrderItemRow } from '../types/bindings';
 import { orderRowToOrder } from '../types/bindings';
@@ -108,7 +108,7 @@ orderRoutes.get('/:id', async (c) => {
  * POST /api/orders
  * Create a new order (checkout)
  */
-orderRoutes.post('/', zValidator('json', createOrderSchema), async (c) => {
+orderRoutes.post('/', validator('json', createOrderSchema), async (c) => {
   const user = c.get('user')!;
   const { shipping, payment } = c.req.valid('json');
   const db = c.env.DB;

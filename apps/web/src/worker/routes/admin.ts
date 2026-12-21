@@ -1,6 +1,6 @@
 import * as Sentry from '@sentry/cloudflare';
 import { Hono } from 'hono';
-import { zValidator } from '@hono/zod-validator';
+import { validator } from '../middleware/validation';
 import {
   adminProductQuerySchema,
   bulkDeleteProductsSchema,
@@ -80,7 +80,7 @@ adminRoutes.post('/products/bulk-delete', async (c) => {
  */
 adminRoutes.patch(
   '/products/:id/stock',
-  zValidator('json', updateStockSchema),
+  validator('json', updateStockSchema),
   async (c) => {
     const id = parseInt(c.req.param('id'), 10);
     const { stock } = c.req.valid('json');
@@ -228,7 +228,7 @@ adminRoutes.get('/orders/:id', async (c) => {
  */
 adminRoutes.patch(
   '/orders/:id/status',
-  zValidator('json', updateOrderStatusSchema),
+  validator('json', updateOrderStatusSchema),
   async (c) => {
     const orderId = parseInt(c.req.param('id'), 10);
     const { status } = c.req.valid('json');

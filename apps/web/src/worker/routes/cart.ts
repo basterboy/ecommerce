@@ -1,6 +1,6 @@
 import * as Sentry from '@sentry/cloudflare';
 import { Hono } from 'hono';
-import { zValidator } from '@hono/zod-validator';
+import { validator } from '../middleware/validation';
 import { addToCartSchema, updateCartItemSchema } from '@qademo/shared';
 import type { Env, Variables, ProductRow } from '../types/bindings';
 import { productRowToProduct } from '../types/bindings';
@@ -119,7 +119,7 @@ cartRoutes.get('/', async (c) => {
  * POST /api/cart/items
  * Add item to cart
  */
-cartRoutes.post('/items', zValidator('json', addToCartSchema), async (c) => {
+cartRoutes.post('/items', validator('json', addToCartSchema), async (c) => {
   const sessionId = getSessionId(c);
   const { productId, quantity } = c.req.valid('json');
   const kv = c.env.KV_SESSIONS;
@@ -174,7 +174,7 @@ cartRoutes.post('/items', zValidator('json', addToCartSchema), async (c) => {
  */
 cartRoutes.patch(
   '/items/:productId',
-  zValidator('json', updateCartItemSchema),
+  validator('json', updateCartItemSchema),
   async (c) => {
     const sessionId = getSessionId(c);
     const productId = parseInt(c.req.param('productId'), 10);
