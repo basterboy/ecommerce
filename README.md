@@ -6,7 +6,7 @@ Built with modern technologies: React, Hono, and Cloudflare Workers with Static 
 
 ## 🚀 Live Demo
 
-**URL**: https://qademo.com
+**URL**: https://e-shop.dev.aqa-lab.space
 
 ### Test Accounts
 
@@ -95,14 +95,14 @@ QADemo provides a comprehensive REST API for API-based automation testing. All e
 
 ```bash
 # Get product availability
-curl https://qademo.com/api/products/id/1
+curl https://e-shop.dev.aqa-lab.space/api/products/id/1
 
 # Get user orders (with Basic Auth - no login needed!)
-curl https://qademo.com/api/orders \
+curl https://e-shop.dev.aqa-lab.space/api/orders \
   -H "Authorization: Basic c3RhbmRhcmRfdXNlcjpwYXNzd29yZDEyMw=="
 
 # Admin: Update product stock
-curl -X PATCH https://qademo.com/api/admin/products/1/stock \
+curl -X PATCH https://e-shop.dev.aqa-lab.space/api/admin/products/1/stock \
   -H "Authorization: Basic YWRtaW46YWRtaW4xMjM=" \
   -H "Content-Type: application/json" \
   -d '{"stock": 100}'
@@ -548,18 +548,18 @@ pnpm run deploy
 ## 📖 User Guide
 
 ### 1. User Registration
-1. Navigate to **https://qademo.com/signup** or click **Sign Up** in the header.
+1. Navigate to **https://e-shop.dev.aqa-lab.space/signup** or click **Sign Up** in the header.
 2. Enter your email address, phone number (at least 7 digits), and password.
 3. (Optional) Provide a custom username.
 4. Click **Create Account** to register and automatically sign in.
 
 ### 2. Google Sign-In
-1. On **https://qademo.com/login** or **https://qademo.com/signup**, click **Sign in with Google** or **Continue with Google**.
+1. On **https://e-shop.dev.aqa-lab.space/login** or **https://e-shop.dev.aqa-lab.space/signup**, click **Sign in with Google** or **Continue with Google**.
 2. Select your Google account in the popup dialog.
 3. You will be authenticated and redirected to the catalog.
 
 ### 3. Logging In with Credentials
-1. Navigate to **https://qademo.com/login** or click **Sign In**.
+1. Navigate to **https://e-shop.dev.aqa-lab.space/login** or click **Sign In**.
 2. In the **Username or Email** field, enter your registered username or email address.
 3. Enter your password and click **Sign In**.
 4. For quick testing, click any of the preset buttons in the **Test Credentials** card (`standard_user`, `admin_user`, `locked_user`).
@@ -599,7 +599,7 @@ pnpm run deploy
 ## 🗺️ Pending Features and Roadmap
 
 - [ ] **SMS OTP Verification**: Multi-factor authentication or phone number verification via Twilio/Vonage Cloudflare Worker binding.
-- [ ] **Google OAuth Client ID Production Configuration**: Provision dedicated production Google Cloud OAuth credentials for `qademo.com` in Cloudflare secrets (`GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`).
+- [ ] **Google OAuth Client ID Production Configuration**: Provision dedicated production Google Cloud OAuth credentials for `e-shop.dev.aqa-lab.space` in Cloudflare secrets (`GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`).
 - [ ] **User Profile Editing**: Frontend page allowing users to update their phone number, shipping addresses, and display avatar.
 - [ ] **Password Reset Flow**: Email verification tokens for self-service password resets.
 
@@ -607,7 +607,7 @@ pnpm run deploy
 
 ## 🌐 Live Cloudflare Workers URL
 
-- **Production Domain**: [https://qademo.com](https://qademo.com)
+- **Production Domain**: [https://e-shop.dev.aqa-lab.space](https://e-shop.dev.aqa-lab.space)
 - **Workers Dev URL**: [https://qademo.www5.workers.dev](https://qademo.www5.workers.dev)
 
 ---

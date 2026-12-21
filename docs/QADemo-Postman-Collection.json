@@ -8,7 +8,7 @@
   "variable": [
     {
       "key": "baseUrl",
-      "value": "https://qademo.com/api",
+      "value": "https://e-shop.dev.aqa-lab.space/api",
       "type": "string"
     },
     {
