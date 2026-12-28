@@ -14,6 +14,11 @@ const productRoutes = new Hono<{ Bindings: Env; Variables: Variables }>();
 /**
  * GET /api/products
  * List all active products with aggressive CDN edge caching (24 hours)
+ *
+ * Products without an image are dropped from the public catalog: the documented
+ * catalog item contract always carries `imageUrl`, and image-less rows (e.g.
+ * seeded fixtures) leak it as a missing field (issue Dmytro925/manual_project_1#68).
+ * They stay reachable through the admin inventory endpoints.
  */
 productRoutes.get('/', async (c) => {
   const db = c.env.DB;
@@ -22,14 +27,14 @@ productRoutes.get('/', async (c) => {
     .prepare("SELECT * FROM products WHERE (is_active = 1 OR is_active = '1') ORDER BY name")
     .all<ProductRow>();
 
-  const products = (results as ProductRow[]).map((row) => {
-    const product = productRowToProduct(row);
-    // Add image URL if image exists
-    if (product.imageKey) {
+  const products = (results as ProductRow[])
+    .filter((row) => Boolean(row.image_key))
+    .map((row) => {
+      const product = productRowToProduct(row);
+      // Every remaining product has an image, so it always gets an image URL.
       product.imageUrl = `/api/images/${product.imageKey}`;
-    }
-    return product;
-  });
+      return product;
+    });
 
   // Real-time active status - prevent stale edge caching
   c.header('Cache-Control', 'no-cache, no-store, must-revalidate');

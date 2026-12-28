@@ -218,7 +218,7 @@ All API responses follow this standard structure:
 
 **Endpoint:** `GET /api/products`
 
-**Description:** List all active products with stock information
+**Description:** List all active products with stock information. Products without an image are omitted from the catalog, so every returned item carries both `imageKey` and `imageUrl`.
 
 **Auth Required:** No
 

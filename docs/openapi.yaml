@@ -299,7 +299,10 @@ paths:
       tags: [Products]
       operationId: listProducts
       summary: List active products
-      description: Returns every active product, ordered by name. Inactive products are omitted.
+      description: >-
+        Returns every active product that has an image, ordered by name.
+        Inactive products and products without an image are omitted; every
+        returned item therefore carries both `imageKey` and `imageUrl`.
       responses:
         "200":
           description: Active catalog.
