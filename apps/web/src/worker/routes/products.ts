@@ -99,12 +99,19 @@ productRoutes.get('/:slug', async (c) => {
  * Get product by ID (for cart/order lookups)
  */
 productRoutes.get('/id/:id', async (c) => {
-  const id = parseInt(c.req.param('id'), 10);
-  const db = c.env.DB;
+  const rawId = c.req.param('id');
 
-  if (isNaN(id) || id <= 0) {
+  // The documented contract (docs/openapi.yaml `ProductId`: integer >= 1) is an
+  // exact positive-integer segment. parseInt accepts decorated segments -
+  // '13abc', '13.5', '013', '+13', ' 13 ' all become 13 - which resolved them
+  // to the live product instead of refusing them (issue Dmytro925/manual_project_1#57),
+  // so validate the raw segment before any parsing or lookup.
+  if (!/^[1-9][0-9]*$/.test(rawId)) {
     throw errors.validation('Invalid product ID');
   }
+
+  const id = parseInt(rawId, 10);
+  const db = c.env.DB;
 
   const product = await db
     .prepare("SELECT * FROM products WHERE id = ? AND (is_active = 1 OR is_active = '1')")
