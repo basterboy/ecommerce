@@ -84,8 +84,18 @@ api.get('/debug-sentry', (c) => {
 // Error handling
 api.onError(errorHandler);
 
-// 404 handler for API - cache for 7 days to reduce Worker invocations
-api.notFound((c) => {
+// Main app that handles all requests
+const app = new Hono<{ Bindings: Env; Variables: Variables }>();
+
+// Mount API routes under /api
+app.route('/api', api);
+
+// 404 handler for API - cache for 7 days to reduce Worker invocations.
+// Must be registered on this app, not on `api`: route() copies an app's routes
+// but only the app that receives the fetch runs its own notFound handler, so
+// registering it on `api` left unmatched /api paths in Hono's plain-text
+// `404 Not Found` fallback (issue Dmytro925/manual_project_1#58).
+app.notFound((c) => {
   // Aggressive cache 404 responses at CDN edge for 7 days
   c.header('Cache-Control', 'public, s-maxage=604800, stale-while-revalidate=2592000');
   c.header('CDN-Cache-Control', 'public, max-age=604800');
@@ -101,11 +111,10 @@ api.notFound((c) => {
   );
 });
 
-// Main app that handles all requests
-const app = new Hono<{ Bindings: Env; Variables: Variables }>();
-
-// Mount API routes under /api
-app.route('/api', api);
+// Named export for wiring-level tests (routes/not-found.test.ts): Hono only
+// consults the notFound handler of the instance that receives the fetch, so
+// contract tests must go through this exact app, not a local copy of the wiring.
+export { app };
 
 // Export default worker wrapped with Sentry
 export default Sentry.withSentry<Env>(
